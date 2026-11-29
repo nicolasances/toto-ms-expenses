@@ -11,7 +11,7 @@ The logic is deliberately simple: the prediction is the **average of the salary 
 ### Query parameters
 | Name | Required | Default | Description |
 |------|----------|---------|-------------|
-| `currency` | no | `EUR` | The currency the predicted salary is expressed in. Amounts are converted the same way the other stats endpoints (e.g. expenses and incomes per month) do it. |
+| `currency` | no | `EUR` | The currency the predicted salary is expressed in. Amounts are converted the same way the other stats endpoints (e.g. [expenses per month](expenses-per-month.md) and [incomes per month](incomes-per-month.md)) do it. |
 
 ### Response
 
@@ -67,7 +67,7 @@ Today is November 2026. The window is August, September, October 2026.
 
 ## Related code
 - `src/model/IncomeStore.ts`: income model and income stats (`getTotalsPerMonth`).
-- `src/dlg/stats/GetIncomesTotalPerMonth.ts`: reference for how income stats endpoints are built.
+- `src/dlg/stats/GetIncomesTotalPerMonth.ts`: reference for how income stats endpoints are built (see [Incomes Per Month](incomes-per-month.md)).
 - `src/util/CurrencyConversion.ts`: currency conversion.
 - `src/index.ts`: where endpoints are registered.
 
