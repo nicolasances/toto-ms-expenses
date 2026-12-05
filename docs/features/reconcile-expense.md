@@ -35,7 +35,7 @@ Un-reconcile:
 { "consolidated": false }
 ```
 
-`updateExpense` builds a `$set` with only the fields present in the body, so sending just `consolidated` leaves all other fields untouched. The flag is applied whenever `consolidated != null`, so `false` is honored as well as `true`. The same endpoint can update other fields (date, category, description, amount, ...) in the same call.
+`updateExpense` builds a `$set` with only the fields present in the body, so sending just `consolidated` leaves all other fields untouched. The flag is applied whenever `consolidated != null`, so `false` is honored as well as `true`. The same endpoint can update other fields (date, category, description, amount, ...) in the same call. `amount` is converted with `parseFloat`, consistent with `POST /expenses` (see [API endpoints](../interfaces/api-endpoints.md#post-expenses)).
 
 ### Response
 The delegate returns nothing (`undefined`), so no payload is produced by the code itself; the exact HTTP body is decided by the `totoms` framework.
